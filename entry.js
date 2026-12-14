@@ -138,10 +138,27 @@ async function readBody(req) {
 }
 
 /**
- * 注册清单内全部技能；返回组合 disposer。
+ * 通过 ctx.effect 托管生命周期，兼容旧宿主与 mock ctx 的直接返回 disposer。
+ *
+ * DSH/Cordis 会把普通 function 声明的 apply 当作构造器调用，apply 的返回值
+ * 不会作为清理函数被收集；若不挂到 ctx.effect，HMR/插件更新时旧技能与
+ * /kcoder-skills/api 路由不会被注销，重装即报 webserver duplicate prefix route。
+ *
  * @param {object} ctx - cordis 插件上下文（skills + webServer 已注入）。
  */
 export function apply(ctx) {
+  if (typeof ctx.effect === 'function') {
+    ctx.effect(() => activate(ctx), 'kcoder-skills: skills and API route')
+    return
+  }
+  return activate(ctx)
+}
+
+/**
+ * 注册清单内全部技能与路由；返回组合 disposer。
+ * @param {object} ctx - cordis 插件上下文（skills + webServer 已注入）。
+ */
+function activate(ctx) {
   const manifest = JSON.parse(readFileSync(join(SKILLS_DIR, 'manifest.json'), 'utf8'))
   const coreSkills = Array.isArray(manifest.skills) ? manifest.skills : []
   const optionalSkills = Array.isArray(manifest.optional) ? manifest.optional : []

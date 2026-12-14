@@ -44,6 +44,7 @@ for (const f of INTACT) ok('intact: ' + f, existsSync(join(ROOT, f)))
 // 3) 模块 id 注册
 const entry = src('entry.js') ?? ''
 ok('entry inject 导出', /export\s+const\s+inject/.test(entry))
+ok('entry 用 ctx.effect 托管清理（防 HMR 路由泄漏）', entry.includes('ctx.effect('))
 const client = HAS_CLIENT ? (src('client.js') ?? '') : ''
 if (HAS_CLIENT) {
   ok('ModuleLoader.load 注册', client.includes('window.__ModuleLoader__.load('))

@@ -17,7 +17,16 @@ process.env.QILIN_HOME = home
 
 const registered = new Map() // name -> { source }
 let route = null
+const effects = []
 const ctx = {
+  // Cordis 4 会把 function 声明的 apply 当构造器调用，apply 的返回值不会被
+  // 当作 cleanup 收集；模拟真实宿主：清理必须经 ctx.effect 注册。
+  effect: (execute) => {
+    const cleanup = execute()
+    const disposer = () => { if (typeof cleanup === 'function') cleanup() }
+    effects.push(disposer)
+    return disposer
+  },
   skills: {
     register: (reg) => {
       registered.set(reg.name, reg)
@@ -26,14 +35,20 @@ const ctx = {
   },
   webServer: {
     register: (options) => {
+      if (route !== null) throw new Error(`webserver: duplicate ${options.kind} route "${options.path}"`)
       route = options
-      return () => { route = null }
+      return () => { if (route === options) route = null }
     },
   },
 }
 
 const { apply } = await import(repo + '/entry.js')
-const dispose = apply(ctx)
+const mount = () => {
+  effects.length = 0
+  new apply(ctx)
+  return () => { for (const disposer of effects.splice(0).reverse()) disposer() }
+}
+const dispose = mount()
 
 let fails = 0
 const ok = (name, pass, detail = '') => {
@@ -101,9 +116,10 @@ res = await respond({
 })
 ok('未知名过滤', registered.size === 32 && !registered.has('not-a-skill'))
 
-// 重新激活（新引擎进程）：从持久化恢复
-for (const name of [...registered.keys()]) registered.delete(name)
-const dispose2 = apply(ctx)
+// 卸载后重新挂载（模拟插件更新/HMR）：先确认旧注册与 route 被清掉，再恢复启用集
+dispose()
+ok('卸载清空注册与路由', registered.size === 0 && route === null)
+const dispose2 = mount()
 ok('重启后从状态恢复 1 个', registered.size === 32 && registered.has('slidev'), String(registered.size))
 
 // dispose 清场
