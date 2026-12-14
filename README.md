@@ -1,13 +1,13 @@
 # dsh-skills-bundle
 
-> **方法论技能包**——两批技能：**core**（skills/manifest.json，31 项）激活即注册为 runtime skill（rank 250，项目级 `.dsh/skills` 同名技能可覆盖；QiLin 侧对应 `.qilin/skills` 与 `.agents/skills`）；**optional**（skills/optional/，40 项）随包分发但默认不注册，用户在设置页「可选技能」分区按需启用。适配自 KSkills 仓库。
+> **方法论技能包**——两批技能：**core**（skills/manifest.json，31 项）激活即注册为 runtime skill（rank 250，项目级 `.dsh/skills` 同名技能可覆盖；QiLin 侧对应 `.qilin/skills` 与 `.agents/skills`）；**optional**（skills/optional/，50 项）随包分发但默认不注册，用户在设置页「可选技能」分区按需启用。适配自 KSkills 仓库。
 
 自 KCoder 内置包独立发布的 dsh 插件（v1.0.0 起独立版本线）。
 
 ## 可选技能（v1.1.0 起）
 
 - 设置页新增「可选技能」分区（`settings.section` 插槽）：开关卡片列出
-  40 个长尾技能，打开即对该引擎的所有会话生效（模型按 description 匹配
+  50 个长尾技能，打开即对该引擎的所有会话生效（模型按 description 匹配
   加载，或 `/技能名` 显式调用），关闭即注销。
 - 状态面：宿主插件经 `webServer.register({ kind: 'prefix' })` 挂 fenced
   JSON API（`/kcoder-skills/api`，Host 回环信任边界）——`GET catalog`
@@ -21,6 +21,19 @@
 - 元数据流水线：`pnpm gen:manifest` 扫 `skills/optional/*/SKILL.md` 的
   frontmatter 生成 `manifest.optional`（core 批保持人工精选，本脚本从不
   改写）；client 侧无法读盘，清单由 manifest 单一事实源对账。
+
+## 科研技能（optional，10 项，v1.3.2 起）
+
+从 QiLin 的 `@qilin-agent/skill-research`（3.1.12）引入十个自包含科研工作流：
+
+- **总编排**：`scientific-research`（跨阶段项目：范围、产物、阶段门与完成审计）
+- **写作与评审**：`research-writing`（论文/学位论文/摘要写作）、`academic-paper-review`（结构化审稿与投稿前对抗式自审）、`citation-audit`（文献记录、断言级支撑、撤稿与重复检测）
+- **证据与设计**：`literature-review`（检索日志、筛选、证据地图与研究空白）、`experiment-design`（假设、协议、对照、样本量与可复现性）、`statistical-analysis`（检验/模型选择、假设、效应量、多重比较与报告）
+- **表达与申请**：`scientific-figures`（出版级图表、数据清单、无障碍配色与图注）、`deep-research`（带日期来源的多源网络研究）、`grant-writing`（基金匹配、具体目标、研究策略、预算与再提交）
+
+**启用提示**：`scientific-research` 会路由到同批的专门技能（`literature-review`、`citation-audit` 等）。它们都是 optional，默认不注册；要做端到端论文/基金项目，请在设置页「可选技能」把 10 项全部启用，至少启用总编排与当前阶段要用的专门技能；缺少专门技能时不要跳门禁。
+
+这些技能只包含指令，不附带学术数据库 API 客户端或脚本：检索走宿主已有的 `web_search` / `web_fetch`，统计与绘图检查部署的 Python 环境（缺少 `numpy`、`scipy`、`statsmodels`、`pingouin`、`matplotlib` 等包时如实报告或在用户同意后安装）。来源与方法归属见 `THIRD_PARTY_NOTICES.md`。
 
 ## 安装 / Install
 
@@ -98,6 +111,13 @@ KCoder 桌面版仍随版本内置分发。
   官方技能（MIT）的整目录快照（SKILL.md frontmatter 带 version，当前
   1.2.31）；升级 = 用官方同名目录整目录替换 + 重跑 `pnpm gen:manifest`，
   不做本地改动以便追踪上游。
+- **科研技能批**（`scientific-research`、`research-writing`、`literature-review`、
+  `academic-paper-review`、`experiment-design`、`statistical-analysis`、
+  `scientific-figures`、`citation-audit`、`deep-research`、`grant-writing`）
+  来自 QiLin `packages/skill/skill-research/assets/*/SKILL.md`（3.1.12）；
+  升级 = 按同名目录整批替换，保留 `scientific-research`、`literature-review`、
+  `research-writing` 顶部的 optional 启用提示，同步 `THIRD_PARTY_NOTICES.md`，
+  再重跑 `pnpm gen:manifest`。
 - **smoke 的相对引用检查**：递归校验全部 SKILL.md 的 `./`、`../`、`@`、
   目录前缀与 `<技能名>/` 六类引用；文档语法样例走 `REF_EXEMPT` 豁免清单。
 

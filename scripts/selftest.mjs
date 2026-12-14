@@ -53,27 +53,37 @@ const respond = (req) => new Promise((resolve) => route.handler(req, {
 
 let res = await respond({ method: 'GET', url: '/kcoder-skills/api/catalog', headers: { host: '127.0.0.1:4567' } })
 ok('catalog 200', res.status === 200)
-ok('catalog core=31 optional=40', res.body.core.length === 31 && res.body.optional.length === 40)
+ok('catalog core=31 optional=50', res.body.core.length === 31 && res.body.optional.length === 50)
+const researchSkills = [
+  'scientific-research', 'research-writing', 'literature-review', 'academic-paper-review',
+  'experiment-design', 'statistical-analysis', 'scientific-figures', 'citation-audit',
+  'deep-research', 'grant-writing',
+]
+ok('科研 optional 10 项已入 catalog',
+  researchSkills.every((name) => res.body.optional.some((s) => s.name === name && s.description.trim() !== '')))
 ok('初始全未启用', res.body.optional.every((s) => !s.enabled))
 
 // fence：非回环 Host 拒绝
 res = await respond({ method: 'GET', url: '/kcoder-skills/api/catalog', headers: { host: 'evil.example.com' } })
 ok('非回环 Host 403', res.status === 403)
 
-// POST set-enabled 启用 2 个
+// POST set-enabled 启用 2 个（含一个科研技能，顺带验证新批次的注册内容）
 res = await respond({
   method: 'POST', url: '/kcoder-skills/api/set-enabled', headers: { host: '127.0.0.1' },
-  async *[Symbol.asyncIterator]() { yield Buffer.from(JSON.stringify({ enabled: ['slidev', 'todo'] })) },
+  async *[Symbol.asyncIterator]() { yield Buffer.from(JSON.stringify({ enabled: ['slidev', 'scientific-research'] })) },
 })
-ok('set-enabled 200 且回显', res.status === 200 && JSON.stringify(res.body.enabled) === '["slidev","todo"]')
-ok('启用集就地生效', registered.has('slidev') && registered.has('todo') && registered.size === 33)
+ok('set-enabled 200 且回显', res.status === 200 && JSON.stringify(res.body.enabled) === '["slidev","scientific-research"]')
+ok('启用集就地生效', registered.has('slidev') && registered.has('scientific-research') && registered.size === 33)
+ok('科研技能正文与资源基址注册正确',
+  registered.get('scientific-research')?.content.startsWith('# Scientific Research') === true
+  && registered.get('scientific-research')?.resourceBase?.path.endsWith('/skills/optional/scientific-research') === true)
 ok('状态文件落盘 0600', existsSync(join(home, 'kcoder-skills.json')))
 const persisted = JSON.parse(readFileSync(join(home, 'kcoder-skills.json'), 'utf8'))
-ok('持久化内容正确', JSON.stringify(persisted.enabled) === '["slidev","todo"]')
+ok('持久化内容正确', JSON.stringify(persisted.enabled) === '["slidev","scientific-research"]')
 
 // catalog 反映启用态
 res = await respond({ method: 'GET', url: '/kcoder-skills/api/catalog', headers: { host: 'localhost:1' } })
-ok('catalog 反映启用态', res.body.optional.filter((s) => s.enabled).map((s) => s.name).sort().join(',') === 'slidev,todo')
+ok('catalog 反映启用态', res.body.optional.filter((s) => s.enabled).map((s) => s.name).sort().join(',') === 'scientific-research,slidev')
 
 // 未知方法 404；坏 body 400
 res = await respond({ method: 'GET', url: '/kcoder-skills/api/nope', headers: { host: '127.0.0.1' } })
