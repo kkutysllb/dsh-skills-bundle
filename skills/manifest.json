@@ -178,6 +178,11 @@
       "description": "Use this skill for build tooling, package scripts, monorepo workspaces, bundlers, TypeScript compilation, Python packaging, task runners, and build failures."
     },
     {
+      "dir": "optional/chart-visualization",
+      "name": "chart-visualization",
+      "description": "Create chart images from data with 26 chart types and a guided chart-selection workflow. Use for trend, comparison, part-to-whole, distribution, relationship, flow, hierarchy, map, or tabular visualizations when the user asks for a chart, graph, infographic, or dashboard asset."
+    },
+    {
       "dir": "optional/ci-cd",
       "name": "ci-cd",
       "description": "Use this skill for CI pipelines, build scripts, test workflows, lint/typecheck gates, release jobs, caching, artifacts, and environment setup."
@@ -186,6 +191,11 @@
       "dir": "optional/citation-audit",
       "name": "citation-audit",
       "description": "Use when checking a bibliography, verifying references before submission, or confirming that cited sources support their claims."
+    },
+    {
+      "dir": "optional/consulting-analysis",
+      "name": "consulting-analysis",
+      "description": "Use when the user requests a professional research or consulting report, including market analysis, consumer insights, brand analysis, financial analysis, industry research, competitive intelligence, investment due diligence, or another consulting-grade deliverable. Runs in two phases: an analysis framework with chapter skeleton, data requirements, and analytical logic; then a final evidence-backed report with charts and strategic insights."
     },
     {
       "dir": "optional/context-management",
@@ -328,6 +338,11 @@
       "description": "Use this skill when creating a QA plan, test matrix, manual verification checklist, browser test coverage, release validation, or regression suite."
     },
     {
+      "dir": "optional/remotion-best-practices",
+      "name": "remotion-best-practices",
+      "description": "Build, review, and debug Remotion videos in React. Use when writing Remotion compositions, animating with useCurrentFrame/interpolate, handling audio/video/captions/assets, or rendering video programmatically."
+    },
+    {
       "dir": "optional/research-writing",
       "name": "research-writing",
       "description": "Use when drafting or revising an academic manuscript, thesis chapter, abstract, or section."
@@ -373,6 +388,11 @@
       "description": "Use when choosing, running, or reporting a statistical analysis, or when a reviewer questions significance, uncertainty, effect size, or sample size."
     },
     {
+      "dir": "optional/theme-factory",
+      "name": "theme-factory",
+      "description": "Apply a cohesive visual theme to slides, documents, reports, HTML pages, or other artifacts. Use when the user wants a polished color palette and font pairing, or when a set of artifacts needs a consistent visual identity across 10 preset themes or a new custom theme."
+    },
+    {
       "dir": "optional/todo",
       "name": "todo",
       "description": "Track the active thread's step-by-step todo list and mark progress as work proceeds."
@@ -381,6 +401,11 @@
       "dir": "optional/ui-polish",
       "name": "ui-polish",
       "description": "Use this skill for focused UI refinement: layout density, spacing, responsive states, button placement, toolbars, tabs, empty states, and visual consistency."
+    },
+    {
+      "dir": "optional/vercel-react-best-practices",
+      "name": "vercel-react-best-practices",
+      "description": "React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. Triggers on tasks involving React components, Next.js pages, data fetching, bundle optimization, or performance improvements."
     },
     {
       "dir": "optional/vertical-slice-development",

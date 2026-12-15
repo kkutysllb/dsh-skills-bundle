@@ -1,13 +1,13 @@
 # dsh-skills-bundle
 
-> **方法论技能包**——两批技能：**core**（skills/manifest.json，31 项）激活即注册为 runtime skill（rank 250，项目级 `.dsh/skills` 同名技能可覆盖；QiLin 侧对应 `.qilin/skills` 与 `.agents/skills`）；**optional**（skills/optional/，50 项）随包分发但默认不注册，用户在设置页「可选技能」分区按需启用。适配自 KSkills 仓库。
+> **方法论技能包**——两批技能：**core**（skills/manifest.json，31 项）激活即注册为 runtime skill（rank 250，项目级 `.dsh/skills` 同名技能可覆盖；QiLin 侧对应 `.qilin/skills` 与 `.agents/skills`）；**optional**（skills/optional/，55 项）随包分发但默认不注册，用户在设置页「可选技能」分区按需启用。适配自 KSkills 仓库。
 
 自 KCoder 内置包独立发布的 dsh 插件（v1.0.0 起独立版本线）。
 
 ## 可选技能（v1.1.0 起）
 
 - 设置页新增「可选技能」分区（`settings.section` 插槽）：开关卡片列出
-  50 个长尾技能，打开即对该引擎的所有会话生效（模型按 description 匹配
+  55 个长尾技能，打开即对该引擎的所有会话生效（模型按 description 匹配
   加载，或 `/技能名` 显式调用），关闭即注销。
 - 状态面：宿主插件经 `webServer.register({ kind: 'prefix' })` 挂 fenced
   JSON API（`/kcoder-skills/api`，Host 回环信任边界）——`GET catalog`
@@ -34,6 +34,20 @@
 **启用提示**：`scientific-research` 会路由到同批的专门技能（`literature-review`、`citation-audit` 等）。它们都是 optional，默认不注册；要做端到端论文/基金项目，请在设置页「可选技能」把 10 项全部启用，至少启用总编排与当前阶段要用的专门技能；缺少专门技能时不要跳门禁。
 
 这些技能只包含指令，不附带学术数据库 API 客户端或脚本：检索走宿主已有的 `web_search` / `web_fetch`，统计与绘图检查部署的 Python 环境（缺少 `numpy`、`scipy`、`statsmodels`、`pingouin`、`matplotlib` 等包时如实报告或在用户同意后安装）。来源与方法归属见 `THIRD_PARTY_NOTICES.md`。
+
+## 新增实用技能（optional，5 项，v1.4.0 起）
+
+- **`chart-visualization`**：26 种图表类型的选择、参数映射与生成脚本（Node，默认调用 AntV GPT-Vis 服务，可通过 `VIS_REQUEST_SERVER` 自托管）。
+- **`remotion-best-practices`**：Remotion + React 视频工程实践，覆盖动画、音频、字幕、媒体、转场与渲染规则（40 个文件）。
+- **`vercel-react-best-practices`**：Vercel Engineering 的 React / Next.js 性能规则集（70 条规则，8 类优先级）。
+- **`theme-factory`**：10 套预设配色与字体主题，用于幻灯片、文档、报告、HTML 页面等视觉统一。
+- **`consulting-analysis`**：咨询级研究报告工作流，覆盖分析框架、数据真实性约束、报告结构与图表嵌入。
+
+## 技能增强（v1.4.0）
+
+- **core `debug`** 升级为完整的系统化调试流程（根因调查 → 模式分析 → 假设与最小验证 → 修复与回归测试），内置 `references/` 支持根因回溯、纵深防御、条件等待与测试污染二分脚本。
+- 补齐 14 项偏薄的核心技能（`requirements-analysis`、`task-decomposition`、`architecture`、`technical-design`、`api-design`、`codebase-analysis`、`diff-analysis`、`error-handling`、`performance`、`security-hardening`、`release-engineering`、`typescript`、`react-nextjs`、`frontend-engineering`），提供可执行步骤、交付模板与检查清单。
+- 科研 10 项技能保持与 QiLin `skill-research` 3.1.12 同步，并在 QiLin 内置方法论包中随 v1.4.0 一并交付；科研技能与新增实用技能均属于 optional，默认不注册。
 
 ## 安装 / Install
 

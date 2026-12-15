@@ -91,3 +91,16 @@ SOFTWARE.
 ## KSkills
 
 Source: internal KSkills collection by the QiLin maintainers. The research collection (deep research, academic paper review, and consulting analysis) informed the research routing and paper-review methods. No separate third-party license file accompanies that collection.
+
+## KSkills additions (v1.4.0)
+
+The following optional skills are copied from the KSkills collection maintained alongside QiLin, with small host-neutral packaging edits:
+
+- `chart-visualization` — adapted from [antvis/chart-visualization-skills](https://github.com/antvis/chart-visualization-skills), MIT License; source script `scripts/generate.js`, chart specs under `references/`, and attribution retained in the skill.
+- `remotion-best-practices` — Remotion + React video rules from the KSkills collection.
+- `vercel-react-best-practices` — Vercel Engineering React best-practices rules; the upstream `LICENSE.txt` is retained in the skill directory.
+- `theme-factory` — theme definitions and showcase from the KSkills collection; upstream `LICENSE.txt` is retained in the skill directory.
+- `consulting-analysis` — consulting-report workflow from the KSkills research collection.
+- The upgraded core `debug` skill adapts systematic-debugging guidance and references from the KSkills collection.
+
+Each skill's frontmatter `license` field and any `LICENSE.txt` shipped in its directory govern that skill's use.
